@@ -1,0 +1,39 @@
+version: '3.1'
+
+services:
+  db:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: Pictures
+      MYSQL_USER: mbit
+      MYSQL_PASSWORD: mbit
+    volumes:
+      - ./database:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    environment:
+      DB_USER: mbit
+      DB_PASSWORD: mbit
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: Pictures
+      IMAGGA_KEY: ${IMAGGA_KEY}
+      IMAGGA_SECRET: ${IMAGGA_SECRET}
+      IMAGEKIT_PUBLIC_KEY: ${IMAGEKIT_PUBLIC_KEY}
+      IMAGEKIT_PRIVATE_KEY: ${IMAGEKIT_PRIVATE_KEY}
+      IMAGEKIT_URL_ENDPOINT: ${IMAGEKIT_URL_ENDPOINT}
+    ports:
+      - "8080:80"
+    volumes:
+      - ./recursos:/app/recursos
+    command: >
+      waitress-serve --port=80 --call app:create_app

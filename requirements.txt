@@ -1,0 +1,10 @@
+SQLAlchemy==2.0.40
+Flask==3.1.0
+requests==2.32.3
+waitress==3.0.2
+PyMySQL==1.0.3
+cryptography==44.0.2
+urllib3==1.26.20
+imagekitio==3.0.1
+rich
+python-dotenv

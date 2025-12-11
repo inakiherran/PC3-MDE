@@ -1,0 +1,15 @@
+# Entornos y dependencias
+.venv/
+__pycache__/
+
+# Configuración sensible
+.env
+credentials.json
+
+# Persistencia local
+database/
+recursos/
+
+# Entornos de IDE/OS
+.DS_Store
+Thumbs.db
